@@ -1,0 +1,1 @@
+console.log("Latarnia: w budowie");
