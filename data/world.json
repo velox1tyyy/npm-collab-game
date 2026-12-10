@@ -1,0 +1,112 @@
+{
+  "start": "nabrzeze",
+  "player": { "maxHp": 8, "attack": 1 },
+  "levels": [{ "xp": 5, "attackBonus": 1 }],
+  "items": {
+    "rekawice": { "name": "Rękawice portowe", "attackBonus": 2 },
+    "krysztal": { "name": "Kryształ", "attackBonus": 0 }
+  },
+  "quests": {
+    "krab": {
+      "title": "Pozbądź się kraba",
+      "description": "Krab zajął magazyn. Pokonaj go.",
+      "goalFlag": "defeated:krab",
+      "rewardXp": 2,
+      "claimText": "„Magazyn znów jest nasz. Oto twoja nagroda.”"
+    },
+    "lampa": {
+      "title": "Uruchom lampę",
+      "description": "Zanieś kryształ na szczyt latarni i zapal lampę.",
+      "goalFlag": "lampLit",
+      "rewardXp": 3,
+      "claimText": "„Widzę światło z okna. Dobra robota.”"
+    }
+  },
+  "npcs": {
+    "latarnik": {
+      "name": "Latarnik",
+      "label": "Porozmawiaj z latarnikiem",
+      "giver": {
+        "quests": ["krab", "lampa"],
+        "offer": "„Lampa zgasła. Mam do ciebie dwie prośby. Pozbądź się kraba, który zajął magazyn. Gdy odzyskasz kryształ, zanieś go na szczyt i uruchom lampę. Za każdą wykonaną pracę odbierzesz tu nagrodę.”",
+        "remind": "„Wciąż czekam. Krab w magazynie, lampa na szczycie. Wróć, gdy coś z tego będzie zrobione.”",
+        "thanks": "„Dziękuję ci. Port jest bezpieczny.”",
+        "ending": "Mgła wciąż leży nad wodą, lecz statki znów widzą drogę. Latarnik wiesza na drzwiach magazynu klucz i wpisuje twoje imię do księgi portowej."
+      }
+    }
+  },
+  "locations": {
+    "nabrzeze": {
+      "name": "Nabrzeże",
+      "description": [
+        { "text": "Przy pomoście kołyszą się puste łodzie. Za falochronem słychać syrenę wracającego statku." },
+        { "text": "Na wzgórzu stoi ciemna latarnia.", "ifNotFlag": "lampLit" },
+        { "text": "Na wzgórzu płonie światło latarni, a statki wchodzą do portu.", "ifFlag": "lampLit" },
+        { "text": "Stary latarnik zwija mokrą linę. Na skrzyni obok niego leży pieczęć portowej straży." }
+      ],
+      "exits": [
+        { "label": "Wejdź do magazynu", "to": "magazyn" },
+        { "label": "Idź ścieżką pod latarnię", "to": "podnoze" }
+      ],
+      "npcs": ["latarnik"],
+      "things": [
+        {
+          "kind": "chest", "id": "skrzynia", "label": "Sprawdź skrzynię", "item": "rekawice",
+          "text": "W skrzyni znajdujesz parę grubych rękawic portowych. Teraz możesz pewniej chwycić przeciwnika."
+        }
+      ]
+    },
+    "magazyn": {
+      "name": "Magazyn",
+      "description": [
+        { "text": "Między dwoma stosami sieci coś zazgrzytało. Krab przesuwa szczypce po posadzce. Spod jego pancerza prześwituje błękitne światło.", "ifNotFlag": "defeated:krab" },
+        { "text": "Magazyn jest spokojny. Sieci leżą nieruchomo.", "ifFlag": "defeated:krab" },
+        { "text": "Na półce leży kryształ.", "ifFlag": "defeated:krab", "ifNotFlag": "done:krysztal" }
+      ],
+      "exits": [{ "label": "Wróć na nabrzeże", "to": "nabrzeze" }],
+      "npcs": [],
+      "things": [
+        {
+          "kind": "enemy", "id": "krab", "name": "Krab", "label": "Walcz z krabem",
+          "fleeLabel": "Uciekaj z magazynu", "fleeTo": "nabrzeze",
+          "hp": 8, "attack": 3, "xp": 5,
+          "intro": "Rzucasz się na kraba.",
+          "winText": "Krab znieruchomiał. Błękitne światło zgasło pod jego pancerzem.",
+          "fleeText": "Cofasz się do drzwi i uciekasz na nabrzeże. Krab zostaje w magazynie."
+        },
+        {
+          "kind": "pickup", "id": "krysztal", "label": "Zabierz kryształ z półki",
+          "item": "krysztal", "requiresFlag": "defeated:krab",
+          "text": "Zabierasz kryształ z półki. Jest ciepły i lekko pulsuje."
+        }
+      ]
+    },
+    "podnoze": {
+      "name": "Podnóże latarni",
+      "description": [{ "text": "Ścieżka prowadzi do podnóża latarni. Mokre stopnie znikają w górze." }],
+      "exits": [
+        { "label": "Wejdź na szczyt", "to": "szczyt" },
+        { "label": "Wróć do portu", "to": "nabrzeze" }
+      ],
+      "npcs": [],
+      "things": []
+    },
+    "szczyt": {
+      "name": "Szczyt latarni",
+      "description": [
+        { "text": "Na szczycie widać pusty uchwyt lampy.", "ifNotFlag": "lampLit" },
+        { "text": "Lampa płonie jasnym światłem i przecina mgłę.", "ifFlag": "lampLit" }
+      ],
+      "exits": [{ "label": "Zejdź do podnóża", "to": "podnoze" }],
+      "npcs": [],
+      "things": [
+        {
+          "kind": "use", "id": "lampa", "label": "Zapal lampę",
+          "requiresItem": "krysztal", "setsFlag": "lampLit",
+          "hint": "Uchwyt lampy jest pusty. Brakuje kryształu, może leży gdzieś w magazynie.",
+          "text": "Kryształ osiada w gnieździe. Snop światła przecina mgłę. Z morza odpowiada syrena."
+        }
+      ]
+    }
+  }
+}
