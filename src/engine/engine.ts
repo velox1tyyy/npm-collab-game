@@ -2,14 +2,13 @@ import type { GameState, World } from "../types.ts";
 import type { Action, Feature } from "./feature.ts";
 import { cloneState, segmentVisible } from "./state.ts";
 import { movement } from "./movement.ts";
-
+import { talk } from "./talk.ts";
 export { newGame } from "./state.ts";
 export type { Action } from "./feature.ts";
 
 export type Outcome = { state: GameState; messages: string[]; gameOver: boolean };
 
-// Kolejność = kolejność w menu gracza.
-const features: Feature[] = [movement];
+const features: Feature[] = [talk, movement];
 
 export function describeLocation(world: World, state: GameState): string {
   const place = world.locations[state.location];
